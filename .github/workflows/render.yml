@@ -1,0 +1,18 @@
+name: Render Video
+on:
+  workflow_dispatch:
+  push:
+    paths: ['input/**']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render
+        run: bash render.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-video
+          path: output.mp4
